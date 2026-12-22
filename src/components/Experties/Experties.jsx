@@ -9,7 +9,7 @@ const Experties = () => {
     <section className={css.wrapper}>
       <a className="anchor" id="experties"></a>
       <motion.div
-        variants={staggerContainer}
+        variants={staggerContainer()}
         initial="hidden"
         whileInView="show"
         viewport={{ once: false, amount: 0.25 }}
