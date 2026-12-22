@@ -11,7 +11,7 @@ const People = () => {
     initial="hidden"
     whileInView="show"
     viewport={{ once: false, amount: 0.25 }}
-    section className={`paddings ${css.wrapper}`}>
+    className={`paddings ${css.wrapper}`}>
 
       <a className="anchor" id="people"></a>
 
@@ -35,7 +35,7 @@ const People = () => {
           <Slider {...sliderSettings} className={css.slider}>
             {comments.map((comment, i) => {
               return (
-                <div className={`flexCenter ${css.comment}`}>
+                <div key={comment.name} className={`flexCenter ${css.comment}`}>
                   <img src={comment.img} alt="" />
                   <p>{comment.comment}</p>
                   <div className={css.line}></div>
