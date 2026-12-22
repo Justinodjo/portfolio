@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <section className={`paddings ${css.wrapper}`}>
       <motion.div
-        variants={staggerContainer}
+        variants={staggerContainer()}
         initial="hidden"
         whileInView="show"
         viewport={{ once: false, amount: 0.25 }}
@@ -46,7 +46,7 @@ const Hero = () => {
             <div className="primaryText">10</div>
             <div className="secondaryText">
               <div>Years</div>
-              <div>Experience</div>n
+              <div>Experience</div>
             </div>
           </motion.div>
 
