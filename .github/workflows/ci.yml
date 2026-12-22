@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env: { MYSQL_DATABASE: portfolio, MYSQL_USER: portfolio, MYSQL_PASSWORD: ci-only, MYSQL_ROOT_PASSWORD: ci-only }
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B -f backend/pom.xml package
+      - name: Démarrage, migrations et sonde de santé
+        env: { DB_USERNAME: portfolio, DB_PASSWORD: ci-only }
+        run: |
+          java -jar backend/target/portfolio-api-*.jar & 
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
