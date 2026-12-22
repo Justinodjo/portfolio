@@ -1,0 +1,35 @@
+CREATE TABLE contact_message (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(40),
+  company VARCHAR(160),
+  subject VARCHAR(190) NOT NULL,
+  message TEXT NOT NULL,
+  contact_consent BOOLEAN NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'NEW',
+  created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  CONSTRAINT chk_message_status CHECK (status IN ('NEW','IN_PROGRESS','DONE')),
+  INDEX idx_message_status (status, created_at)
+);
+
+CREATE TABLE message_note (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  message_id BIGINT NOT NULL,
+  author_id BIGINT NULL,
+  content TEXT NOT NULL,
+  created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  FOREIGN KEY (message_id) REFERENCES contact_message(id) ON DELETE CASCADE,
+  FOREIGN KEY (author_id) REFERENCES admin_user(id) ON DELETE SET NULL
+);
+
+CREATE TABLE email_log (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  message_id BIGINT NOT NULL,
+  subject VARCHAR(190) NOT NULL,
+  status VARCHAR(10) NOT NULL,
+  error VARCHAR(500),
+  created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  FOREIGN KEY (message_id) REFERENCES contact_message(id) ON DELETE CASCADE
+);
